@@ -1,0 +1,517 @@
+<style>
+/* 1. IMPORTAÇÃO DE FONTE PARA MODERNIDADE */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+/* Variáveis de Cor (Baseadas na Logo) */
+:root {
+    --cor-fundo-principal: #0D0D19; /* Preto com um toque de Roxo */
+    --cor-roxo-profundo: #4B0082; /* Roxo principal, como o livro */
+    --cor-azul-ciano: #00CED1; /* Azul Ciano, EducaPro */
+    --cor-verde-limao: #7CFC00; /* Verde Limão, progresso e + */
+    --cor-texto-claro: #E0E0FF;
+    --cor-borda-escura: #2A2A3A;
+    --cor-card-fundo: #1A1A2B; /* Fundo dos cards */
+    --sombra-card: 0 5px 15px rgba(0, 0, 0, 0.5); /* Sombra padrão */
+    --sombra-botao: 0 6px 0px 0px rgba(0, 0, 0, 0.3); /* Sombra 3D */
+}
+
+/* 2. ESTILO BASE APERFEIÇOADO */
+body {
+    font-family: 'Poppins', sans-serif; /* Fonte nova */
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto-claro);
+    line-height: 1.6; /* Melhor legibilidade */
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    color: var(--cor-texto-claro); /* Garante que os títulos se destacam */
+}
+
+/* Oculta todas as etapas e usa JS para mostrar uma por vez */
+section {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    transition: opacity 0.5s ease-in-out; /* Transição mais suave */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header (Barra de Status) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px; /* Mais padding */
+    background-color: var(--cor-card-fundo); 
+    border-bottom: 3px solid var(--cor-roxo-profundo); /* Borda mais grossa */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); /* Sombra para destacar */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.logo-educapro {
+    font-size: 28px; /* Aumentado */
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 32px; /* Aumentado */
+    text-shadow: 0 0 5px var(--cor-roxo-profundo); /* Efeito neon sutil */
+}
+
+.user-status {
+    gap: 25px; /* Mais espaço */
+}
+
+.status-item {
+    font-weight: 600; /* Mais espessura */
+    font-size: 1.1em;
+}
+
+/* Efeito de cores nos ícones é mantido: .fa-fire, .fa-gem, .fa-heart */
+
+/* --- Botões Comuns (EFEITO 3D APERFEIÇOADO) --- */
+.btn {
+    padding: 14px 30px;
+    border-radius: 12px; /* Levemente menor */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s, border-bottom 0.2s;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+    border: none;
+    font-size: 17px;
+    box-shadow: var(--sombra-botao); /* Aplica a sombra 3D */
+    line-height: 1; /* Alinhamento de texto */
+}
+
+.btn-primary {
+    background-color: var(--cor-roxo-profundo);
+    color: var(--cor-texto-claro);
+    border-bottom: 5px solid #3A0065; 
+}
+
+.btn-primary:hover {
+    background-color: #5C00A8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.3);
+    border-bottom-color: #5C00A8; /* Retira o efeito 3D no hover */
+}
+
+.btn-primary:active {
+    transform: translateY(3px); /* Efeito de "clique" */
+    box-shadow: 0 0px 0px 0px rgba(0, 0, 0, 0.3);
+    border-bottom-color: var(--cor-roxo-profundo);
+}
+
+.btn-green-outline {
+    background-color: transparent;
+    color: var(--cor-verde-limao);
+    border: 3px solid var(--cor-verde-limao);
+    border-bottom: 5px solid #5FBC00;
+}
+.btn-green-outline:hover {
+    background-color: rgba(124, 252, 0, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.3);
+    border-bottom-color: var(--cor-verde-limao);
+}
+.btn-green-outline:active {
+    transform: translateY(3px);
+    box-shadow: 0 0px 0px 0px rgba(0, 0, 0, 0.3);
+    border-bottom-color: var(--cor-verde-limao);
+}
+
+/* --- Etapa 1: Login --- */
+#etapa-login {
+    /* Mantido flex/center */
+    padding: 20px;
+}
+
+.login-box {
+    padding: 60px 40px; /* Mais espaçamento interno */
+    border-radius: 25px;
+    width: 450px; /* Levemente mais largo */
+    max-width: 90%;
+    box-shadow: var(--sombra-card); /* Sombra */
+    border: 1px solid var(--cor-borda-escura); /* Borda sutil */
+}
+
+#etapa-login h1 {
+    font-size: 32px; /* Ajustado */
+    margin-top: 20px;
+    margin-bottom: 40px;
+    color: var(--cor-texto-claro); /* Cor do texto principal */
+    text-shadow: 0 0 5px rgba(0, 206, 209, 0.2);
+}
+
+.login-box label {
+    display: block;
+    text-align: left;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--cor-azul-ciano);
+}
+
+.login-box input[type="text"] {
+    padding: 15px; /* Mais padding */
+    margin-bottom: 30px;
+    border: none;
+    border-bottom: 4px solid var(--cor-roxo-profundo); /* Borda inferior destacada */
+    background-color: #25253A;
+    font-size: 18px;
+    font-weight: 300;
+    outline: none; /* Remove o outline padrão */
+    transition: border-color 0.3s;
+}
+
+.login-box input[type="text"]:focus {
+    border-bottom-color: var(--cor-azul-ciano); /* Efeito de foco */
+}
+
+.login-separator {
+    font-size: 14px;
+    color: #999;
+}
+
+/* --- Etapa 2: Escolha da Linguagem --- */
+#etapa-escolha h2 {
+    font-size: 48px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    color: var(--cor-verde-limao);
+    text-shadow: 0 0 10px rgba(124, 252, 0, 0.4);
+}
+
+.linguagens-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Mais responsivo */
+    max-width: 1200px;
+}
+
+.linguagem-card {
+    border: 1px solid var(--cor-borda-escura);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: var(--sombra-card);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.linguagem-card:hover {
+    transform: translateY(-10px) scale(1.02); /* Efeito de lift mais pronunciado */
+    border-color: var(--cor-azul-ciano);
+    box-shadow: 0 10px 25px rgba(0, 206, 209, 0.4); /* Sombra ciano */
+}
+
+.linguagem-card .icone {
+    font-size: 80px; /* Ícones maiores */
+    margin: 10px 0;
+    text-shadow: 0 0 10px rgba(124, 252, 0, 0.5); /* Efeito neon nos ícones */
+}
+
+.linguagem-card h3 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 24px;
+}
+
+.linguagem-card p {
+    color: #999;
+    font-weight: 300;
+}
+
+/* --- Etapa 3: Árvore de Tarefas (Mapa) --- */
+#etapa-tarefas {
+    /* O display:flex está na função JS, mas o CSS precisa do container base */
+    align-items: stretch; /* Garante que sidebar e main-content tenham altura total */
+}
+
+.sidebar {
+    width: 280px; /* Levemente mais largo */
+    border-right: 3px solid var(--cor-roxo-profundo);
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 60px; /* Fixado abaixo do header */
+}
+
+.sidebar-item {
+    padding: 18px 25px; /* Mais padding */
+    margin: 10px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-item i {
+    font-size: 22px;
+}
+
+.sidebar-item:hover, .sidebar-item.active {
+    background-color: var(--cor-roxo-profundo); /* Cor de fundo mais forte */
+    color: var(--cor-texto-claro);
+}
+
+.sidebar-item.active i {
+    color: var(--cor-verde-limao); /* Ícone ativo com cor de destaque */
+}
+
+.main-content {
+    flex-grow: 1; 
+    display: flex;
+    overflow-y: auto; /* Permite scroll no conteúdo principal */
+}
+
+.course-map {
+    width: 70%;
+    padding: 30px 20px;
+    background: radial-gradient(circle at top, #1A1A2B 0%, var(--cor-fundo-principal) 100%); /* Fundo sutil */
+}
+
+.map-header {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #999;
+}
+
+.map-unit {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.map-unit h3 {
+    background-color: var(--cor-roxo-profundo);
+    padding: 10px 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 0px #3A0065; /* Efeito 3D */
+    display: inline-block;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.task-circle {
+    width: 80px; /* Aumentado */
+    height: 80px;
+    font-size: 35px;
+    border: 6px solid var(--cor-fundo-principal); /* Borda mais grossa */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); /* Sombra para flutuar */
+}
+
+.task-circle.unlocked {
+    background-color: var(--cor-azul-ciano);
+    color: var(--cor-fundo-principal);
+    border-bottom: 7px solid #00A6A9;
+    box-shadow: 0 8px 0px 0px #00A6A9;
+}
+
+.task-circle.unlocked:hover {
+    transform: scale(1.15) translateY(-5px); /* Efeito de lift mais dramático */
+    background-color: #00F4F7;
+    border-color: #00F4F7;
+    box-shadow: 0 10px 20px rgba(0, 206, 209, 0.8), 0 0 15px #00F4F7; /* Efeito de brilho */
+}
+
+.task-circle.locked {
+    background-color: #3A3A4A;
+    color: #777788;
+    border-bottom: 7px solid #2A2A3A;
+    box-shadow: 0 8px 0px 0px #2A2A3A;
+}
+.task-circle.locked:hover {
+    cursor: not-allowed;
+    transform: none;
+}
+
+.map-path {
+    width: 10px; /* Mais largo */
+    height: 70px; /* Mais alto */
+    background-color: var(--cor-borda-escura);
+    border-radius: 5px; /* Bordas arredondadas */
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+    margin: 5px auto;
+}
+
+.progress-sidebar {
+    width: 30%;
+    padding: 20px 30px;
+    border-left: 3px solid var(--cor-roxo-profundo);
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.4);
+}
+
+.progress-box {
+    border: none;
+    border-radius: 18px;
+    padding: 25px; /* Mais padding */
+    margin-bottom: 30px;
+    background-color: #25253A;
+    box-shadow: var(--sombra-card);
+}
+
+.progress-box h4 {
+    color: var(--cor-verde-limao);
+    font-size: 1.4em;
+    margin-top: 0;
+    border-bottom: 1px dashed #3A3A4A;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.progress-bar-container {
+    height: 15px; /* Mais alto */
+    border-radius: 8px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5); /* Efeito de profundidade */
+}
+
+.progress-bar {
+    transition: width 0.5s ease-out; /* Animação suave */
+    box-shadow: 0 0 10px rgba(124, 252, 0, 0.5); /* Efeito de brilho no progresso */
+}
+
+/* --- Etapa 4: Atividade --- */
+#etapa-atividade {
+    display: flex; /* Garante que o conteúdo e rodapé fiquem na tela */
+    flex-direction: column;
+    padding-bottom: 100px; /* Espaço para o footer fixo */
+}
+
+.activity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--cor-card-fundo);
+    border-bottom: 2px solid var(--cor-borda-escura);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+}
+
+.progress-bar-activity {
+    height: 15px; /* Mais alto */
+    margin: 0 40px;
+}
+
+.activity-content {
+    max-width: 900px;
+    width: 90%;
+    margin: 80px auto 0 auto; /* Empurra o conteúdo para baixo do header fixo */
+    padding: 30px 0;
+}
+
+.question-text {
+    font-size: 32px; /* Levemente menor para melhor leitura */
+    font-weight: 600;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.options-grid {
+    gap: 15px; /* Menor gap */
+}
+
+.option-card {
+    border: 3px solid var(--cor-borda-escura);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0px 0px var(--cor-borda-escura);
+    transition: transform 0.1s, border-color 0.3s, background-color 0.3s, box-shadow 0.1s;
+    text-align: left;
+}
+
+.option-card:hover { 
+    border-color: var(--cor-roxo-profundo); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0px 0px var(--cor-roxo-profundo);
+}
+.option-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px 0px var(--cor-roxo-profundo);
+}
+
+.option-card.selected { 
+    border-color: var(--cor-azul-ciano); 
+    background-color: #1A3A4B;
+    box-shadow: 0 4px 0px 0px var(--cor-azul-ciano);
+}
+
+.option-card h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.option-card pre {
+    background-color: #25253A;
+    color: var(--cor-verde-limao);
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto; /* Garante que o código caiba */
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.activity-footer {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.activity-footer button {
+    margin-left: 15px;
+}
+
+.activity-footer .btn-check {
+    background-color: var(--cor-verde-limao);
+    color: var(--cor-fundo-principal);
+    border-bottom: 5px solid #5FBC00;
+}
+
+.activity-footer .btn-check:hover {
+    background-color: #92FF00;
+    border-bottom-color: var(--cor-verde-limao);
+}
+
+/* Responsividade (Ajustes para telas menores) */
+@media (max-width: 900px) {
+    .linguagens-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    #etapa-tarefas .sidebar {
+        display: none; /* Esconde sidebar em telas menores para dar espaço ao mapa */
+    }
+    .course-map {
+        width: 100%;
+    }
+    .progress-sidebar {
+        display: none; /* Esconde a barra de progresso lateral em telas menores */
+    }
+    .activity-header {
+        padding: 15px;
+    }
+    .progress-bar-activity {
+        margin: 0 20px;
+    }
+    .login-box {
+        width: 90%;
+        padding: 40px 20px;
+    }
+}
+</style>
